@@ -1,0 +1,12 @@
+<button
+  class="btn btn-block {{if @active 'active'}} {{bs-size-class 'btn' @size}} {{bs-type-class 'btn' @type default='secondary' outline=@outline}}" disabled={{this.__disabled}} type={{if @attrTypePrivateWorkaround @attrTypePrivateWorkaround "button"}} {{did-update this.resetState @reset}} {{on "click" this.handleClick}} ...attributes
+>
+  {{#if this.icon}}<i class={{this.icon}}></i> {{/if}}{{this.text}}{{yield
+    (hash
+      isFulfilled=this.isFulfilled
+      isPending=this.isPending
+      isRejected=this.isRejected
+      isSettled=this.isSettled
+    )
+  }}
+</button>

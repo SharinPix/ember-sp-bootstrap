@@ -1,0 +1,146 @@
+{
+  "name": "ember-sp-bootstrap-v2",
+  "version": "0.0.0",
+  "private": true,
+  "description": "",
+  "keywords": [
+    "ember-addon"
+  ],
+  "repository": "",
+  "exports": {
+    ".": {
+      "types": "./declarations/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./*": {
+      "types": "./declarations/*.d.ts",
+      "default": "./dist/*.js"
+    },
+    "./addon-main.js": "./addon-main.cjs"
+  },
+  "typesVersions": {
+    "*": {
+      "*": [
+        "declarations/*"
+      ]
+    }
+  },
+  "files": [
+    "addon-main.cjs",
+    "declarations",
+    "dist",
+    "public"
+  ],
+  "scripts": {
+    "addon": "blueprints-v2-addon --test-app-location \"../../test-app\"",
+    "build": "rollup --config",
+    "format": "prettier . --cache --write",
+    "lint": "concurrently \"pnpm:lint:*(!fix)\" --names \"lint:\"",
+    "lint:css": "stylelint \"**/*.css\" --allow-empty-input --cache",
+    "lint:css:fix": "stylelint \"**/*.css\" --allow-empty-input --fix",
+    "lint:fix": "concurrently \"pnpm:lint:*:fix\" --names \"fix:\" && pnpm format",
+    "lint:hbs": "ember-template-lint .",
+    "lint:hbs:fix": "ember-template-lint . --fix",
+    "lint:js": "eslint . --cache",
+    "lint:js:fix": "eslint . --fix",
+    "prelint:types": "type-css-modules --src src",
+    "lint:types": "ember-tsc --noEmit",
+    "prepack": "rollup --config",
+    "start": "rollup --config --watch",
+    "test": "echo \"A v2 addon does not have tests, run tests in test-app\""
+  },
+  "dependencies": {
+    "@embroider/addon-shim": "^1.10.2",
+    "decorator-transforms": "^2.3.0",
+    "embroider-css-modules": "^3.1.4"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.28.5",
+    "@babel/plugin-transform-typescript": "^7.28.5",
+    "@babel/runtime": "^7.28.4",
+    "@ember/test-helpers": "^5.4.1",
+    "@embroider/addon-dev": "^8.2.0",
+    "@glimmer/component": "^2.0.0",
+    "@glimmer/tracking": "^1.1.2",
+    "@glint/ember-tsc": "^1.0.8",
+    "@glint/template": "^1.7.3",
+    "@glint/tsserver-plugin": "^2.0.8",
+    "@rollup/plugin-babel": "^6.1.0",
+    "@shared-configs/ember-template-lint": "workspace:*",
+    "@shared-configs/eslint-config-ember": "workspace:*",
+    "@shared-configs/prettier": "workspace:*",
+    "@shared-configs/stylelint": "workspace:*",
+    "@shared-configs/typescript": "workspace:*",
+    "babel-plugin-ember-template-compilation": "^3.0.1",
+    "blueprints-v2-addon": "workspace:*",
+    "concurrently": "^9.2.1",
+    "ember-modifier": "^4.2.2",
+    "ember-source": "~6.9.0",
+    "ember-template-lint": "^7.9.3",
+    "eslint": "^9.39.2",
+    "postcss": "^8.5.6",
+    "prettier": "^3.7.4",
+    "qunit-dom": "^3.5.0",
+    "rollup": "^4.54.0",
+    "rollup-plugin-postcss": "^4.0.2",
+    "stylelint": "^16.26.1",
+    "type-css-modules": "^2.1.1",
+    "typescript": "^5.9.3"
+  },
+  "peerDependencies": {
+    "@ember/test-helpers": "^5.4.1",
+    "qunit-dom": "^3.5.0"
+  },
+  "peerDependenciesMeta": {
+    "@ember/test-helpers": {
+      "optional": true
+    },
+    "qunit-dom": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": "20.* || >= 22"
+  },
+  "ember": {
+    "edition": "octane"
+  },
+  "ember-addon": {
+    "app-js": {
+      "./components/bs-button-group.js": "./dist/_app_/components/bs-button-group.js",
+      "./components/bs-button-group/button.js": "./dist/_app_/components/bs-button-group/button.js",
+      "./components/bs-button.js": "./dist/_app_/components/bs-button.js",
+      "./components/bs-contextual-help/element.js": "./dist/_app_/components/bs-contextual-help/element.js",
+      "./components/bs-dropdown.js": "./dist/_app_/components/bs-dropdown.js",
+      "./components/bs-dropdown/button.js": "./dist/_app_/components/bs-dropdown/button.js",
+      "./components/bs-dropdown/menu.js": "./dist/_app_/components/bs-dropdown/menu.js",
+      "./components/bs-dropdown/menu/divider.js": "./dist/_app_/components/bs-dropdown/menu/divider.js",
+      "./components/bs-dropdown/menu/item.js": "./dist/_app_/components/bs-dropdown/menu/item.js",
+      "./components/bs-dropdown/toggle.js": "./dist/_app_/components/bs-dropdown/toggle.js",
+      "./components/bs-link-to.js": "./dist/_app_/components/bs-link-to.js",
+      "./components/bs-modal-simple.js": "./dist/_app_/components/bs-modal-simple.js",
+      "./components/bs-modal.js": "./dist/_app_/components/bs-modal.js",
+      "./components/bs-modal/body.js": "./dist/_app_/components/bs-modal/body.js",
+      "./components/bs-modal/dialog.js": "./dist/_app_/components/bs-modal/dialog.js",
+      "./components/bs-modal/footer.js": "./dist/_app_/components/bs-modal/footer.js",
+      "./components/bs-modal/header.js": "./dist/_app_/components/bs-modal/header.js",
+      "./components/bs-modal/header/close.js": "./dist/_app_/components/bs-modal/header/close.js",
+      "./components/bs-modal/header/title.js": "./dist/_app_/components/bs-modal/header/title.js",
+      "./components/button.js": "./dist/_app_/components/button.js",
+      "./components/template-registry.js": "./dist/_app_/components/template-registry.js",
+      "./helpers/bs-contains.js": "./dist/_app_/helpers/bs-contains.js",
+      "./helpers/bs-default.js": "./dist/_app_/helpers/bs-default.js",
+      "./helpers/bs-eq.js": "./dist/_app_/helpers/bs-eq.js",
+      "./helpers/bs-form-horiz-input-class.js": "./dist/_app_/helpers/bs-form-horiz-input-class.js",
+      "./helpers/bs-form-horiz-offset-class.js": "./dist/_app_/helpers/bs-form-horiz-offset-class.js",
+      "./helpers/bs-noop.js": "./dist/_app_/helpers/bs-noop.js",
+      "./helpers/bs-size-class.js": "./dist/_app_/helpers/bs-size-class.js",
+      "./helpers/bs-type-class.js": "./dist/_app_/helpers/bs-type-class.js",
+      "./modifiers/bs-conditional-attribute.js": "./dist/_app_/modifiers/bs-conditional-attribute.js"
+    },
+    "main": "addon-main.cjs",
+    "public-assets": {},
+    "type": "addon",
+    "version": 2
+  }
+}

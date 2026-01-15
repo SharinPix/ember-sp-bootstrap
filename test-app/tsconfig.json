@@ -1,0 +1,13 @@
+{
+  "extends": "@shared-configs/typescript/ember",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "test-app/tests/*": ["tests/*"],
+      "test-app/*": ["app/*"],
+      "*": ["types/*"]
+    },
+    "types": ["ember-source/types", "@glint/ember-tsc/types"]
+  },
+  "include": ["app/**/*", "tests/**/*", "types/**/*"]
+}

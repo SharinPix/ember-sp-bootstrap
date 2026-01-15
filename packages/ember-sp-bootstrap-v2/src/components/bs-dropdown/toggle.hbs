@@ -1,0 +1,6 @@
+{{! @glint-nocheck }}
+<a
+  aria-expanded={{this.aria-expanded}} class="dropdown-toggle {{if @inNav 'nav-link'}}" href="#" role="button" {{did-insert @registerChildElement "toggle"}} {{on "click" this.handleClick}} {{on "keydown" this.handleKeyDown}} {{will-destroy @unregisterChildElement "toggle"}} ...attributes
+>
+  {{yield}}
+</a>

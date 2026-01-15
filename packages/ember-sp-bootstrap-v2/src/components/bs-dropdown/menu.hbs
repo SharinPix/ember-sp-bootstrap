@@ -1,0 +1,79 @@
+{{! @glint-nocheck }}
+{{#if @isOpen}}
+  {{#if this._renderInPlace}}
+    <div
+      class="dropdown-menu {{this.alignClass}} show" data-bs-popper tabindex="-1" {{did-insert this.setMenuElement}} {{will-destroy this.clearMenuElement}} {{did-insert @registerChildElement "menu"}} {{popper-tooltip @toggleElement this.popperOptions}} {{will-destroy @unregisterChildElement "menu"}} ...attributes
+    >
+      {{yield
+        (hash
+          divider=(ensure-safe-component
+            (bs-default
+              @dividerComponent
+              (component "bs-dropdown/menu/divider")
+            )
+          )
+          item=(ensure-safe-component
+            (bs-default
+              @itemComponent (component "bs-dropdown/menu/item")
+            )
+          )
+          link-to=(ensure-safe-component
+            (bs-default
+              @linkToComponent
+              (component
+                "bs-link-to" attrClassInternal="dropdown-item"
+              )
+            )
+          )
+          linkTo=(ensure-safe-component
+            (bs-default
+              @linkToComponent
+              (component
+                "bs-link-to" attrClassInternal="dropdown-item"
+              )
+            )
+          )
+        )
+      }}
+    </div>
+  {{else}}
+    {{#in-element this.destinationElement insertBefore=null}}
+      <div
+        class="dropdown-menu {{this.alignClass}} show" data-bs-popper tabindex="-1" {{did-insert this.setMenuElement}} {{will-destroy this.clearMenuElement}} {{did-insert @registerChildElement "menu"}} {{popper-tooltip @toggleElement this.popperOptions}} {{will-destroy @unregisterChildElement "menu"}} ...attributes
+      >
+        {{yield
+          (hash
+            divider=(ensure-safe-component
+              (bs-default
+                @dividerComponent
+                (component "bs-dropdown/menu/divider")
+              )
+            )
+            item=(ensure-safe-component
+              (bs-default
+                @itemComponent
+                (component "bs-dropdown/menu/item")
+              )
+            )
+            link-to=(ensure-safe-component
+              (bs-default
+                @linkToComponent
+                (component
+                  "bs-link-to" attrClassInternal="dropdown-item"
+                )
+              )
+            )
+            linkTo=(ensure-safe-component
+              (bs-default
+                @linkToComponent
+                (component
+                  "bs-link-to" attrClassInternal="dropdown-item"
+                )
+              )
+            )
+          )
+        }}
+      </div>
+    {{/in-element}}
+  {{/if}}
+{{/if}}

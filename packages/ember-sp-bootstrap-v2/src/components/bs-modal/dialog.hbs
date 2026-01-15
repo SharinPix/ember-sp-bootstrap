@@ -1,0 +1,23 @@
+<div
+  aria-labelledby={{this.titleId}} class="modal {{if @fade "fade"}} {{if @showModal "show"}} {{if @inDom "d-block"}}" role="dialog" tabindex="-1" {{did-insert this.setMainNode}} {{will-destroy this.clearMainNode}} {{did-insert this.getOrSetTitleId}} {{did-insert this.setInitialFocus}} {{on "click" this.handleClick}} {{on "keydown" this.handleKeyDown}} {{on "mousedown" this.handleMouseDown}} {{on "mouseup" this.handleMouseUp}} {{style paddingLeft=(concat @paddingLeft "px")
+    paddingRight=(concat @paddingRight "px")
+    display=(if @inDom "block" "")}} ...attributes
+>
+  <div
+    class="modal-dialog
+      {{this.sizeClass}}
+      {{if @centered "modal-dialog-centered"}}
+      {{if @scrollable "modal-dialog-scrollable"}}
+      {{if @fullscreen (if (bs-eq @fullscreen true) "modal-fullscreen" (concat "modal-fullscreen-" @fullscreen "-down"))}}
+      "
+    role="document"
+  >
+    <div
+      class="modal-content"
+      tabindex="-1"
+      {{focus-trap shouldSelfFocus=true focusTrapOptions=(hash clickOutsideDeactivates=@backdropClose escapeDeactivates=@keyboard fallbackFocus=".modal")}}
+    >
+      {{yield}}
+    </div>
+  </div>
+</div>

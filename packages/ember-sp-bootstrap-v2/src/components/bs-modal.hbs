@@ -1,0 +1,74 @@
+{{did-insert-helper this.handleVisibilityChanges}}
+{{did-update-helper this.handleVisibilityChanges @open}}
+
+{{#if this.inDom}}
+  {{!
+    ember-on-helper do not support FastBoot yet. This guard can be removed as
+    soon as ember-on-helper guards for FastBoot itself. It is tracked in this
+    GitHub issue: https://github.com/buschtoens/ember-on-helper/issues/3
+  }}
+  {{#unless this.isFastBoot}}
+    {{on-window "resize" this.adjustDialog}}
+  {{/unless}}
+
+  {{#let (component (ensure-safe-component this.dialogComponent)
+    backdropClose=this.backdropClose
+    centered=(bs-eq this.position "center")
+    fade=this._fade
+    fullscreen=@fullscreen
+    inDom=this.inDom
+    keyboard=this.keyboard
+    onClose=this.close
+    paddingLeft=this.paddingLeft
+    paddingRight=this.paddingRight
+    scrollable=this.scrollable
+    showModal=this.showModal
+    size=@size
+  ) as |Dialog|}}
+    {{#if this._renderInPlace}}
+      <Dialog
+        {{did-insert this.setModalElement}}
+        {{will-destroy this.clearModalElement}}
+        ...attributes
+      >
+        {{yield
+          (hash
+            body=(ensure-safe-component this.bodyComponent)
+            close=this.close
+            footer=(component (ensure-safe-component this.footerComponent) onClose=this.close onSubmit=this.doSubmit)
+            header=(component (ensure-safe-component this.headerComponent) onClose=this.close)
+            submit=this.doSubmit
+          )
+        }}
+      </Dialog>
+      <div>
+        {{#if this.shouldShowBackdrop}}
+          <div class="modal-backdrop {{if this._fade "fade"}} {{if this.showModal "show"}}" {{did-insert this.setBackdropElement}} {{will-destroy this.clearBackdropElement}}></div>
+        {{/if}}
+      </div>
+    {{else if this.destinationElement}}
+      {{#in-element this.destinationElement insertBefore=null}}
+        <Dialog
+          {{did-insert this.setModalElement}}
+          {{will-destroy this.clearModalElement}}
+          ...attributes
+        >
+          {{yield
+            (hash
+              body=(ensure-safe-component this.bodyComponent)
+              close=this.close
+              footer=(component (ensure-safe-component this.footerComponent) onClose=this.close onSubmit=this.doSubmit)
+              header=(component (ensure-safe-component this.headerComponent) onClose=this.close)
+              submit=this.doSubmit
+            )
+          }}
+        </Dialog>
+        <div>
+          {{#if this.shouldShowBackdrop}}
+            <div class="modal-backdrop {{if this._fade "fade"}} {{if this.showModal "show"}}" {{did-insert this.setBackdropElement}} {{will-destroy this.clearBackdropElement}}></div>
+          {{/if}}
+        </div>
+      {{/in-element}}
+    {{/if}}
+  {{/let}}
+{{/if}}

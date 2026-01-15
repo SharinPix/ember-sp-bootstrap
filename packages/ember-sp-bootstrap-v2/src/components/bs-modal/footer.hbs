@@ -1,0 +1,18 @@
+{{#let (ensure-safe-component (bs-default @buttonComponent (component "bs-button"))) as |Button|}}
+  <div class="modal-footer" {{on "submit" (bs-default @onSubmit (bs-noop))}} ...attributes>
+    {{#if (has-block)}}
+      {{yield}}
+    {{else}}
+      {{#if @submitTitle}}
+        <Button @onClick={{@onClose}}>{{bs-default @closeTitle "Ok"}}</Button>
+        <Button
+          @onClick={{@onSubmit}} @type={{bs-default @submitButtonType "primary"}} {{bs-conditional-attribute "disabled" @submitDisabled "disabled"}}
+        >
+          {{@submitTitle}}
+        </Button>
+      {{else}}
+        <Button @onClick={{@onClose}} @type="primary">{{bs-default @closeTitle "Ok"}}</Button>
+      {{/if}}
+    {{/if}}
+  </div>
+{{/let}}

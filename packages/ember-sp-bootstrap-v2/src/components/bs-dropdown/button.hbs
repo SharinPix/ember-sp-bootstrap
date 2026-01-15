@@ -1,0 +1,8 @@
+{{! @glint-nocheck }}
+<BsButton
+  @active={{@active}} @block={{this.args.block}} @onClick={{@onClick}} @outline={{@outline}} @size={{@size}} @type={{@type}} aria-expanded={{if @isOpen "true" "false"}} class="dropdown-toggle" {{did-insert @registerChildElement "toggle"}} {{on "keydown" @onKeyDown}} {{will-destroy @unregisterChildElement "toggle"}} {{! cannot pass @block directly because that triggers reserved keyword assertion when compiling the template }}
+...attributes {{! template-lint-disable no-capital-arguments no-args-paths }}
+>
+  {{yield}}
+</BsButton>
+{{!-- <button type="button" {{on "click" @onClick}}>{{yield}}</button> --}}
