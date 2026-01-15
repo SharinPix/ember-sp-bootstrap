@@ -1,7 +1,6 @@
 {
-  "name": "ember-sp-bootstrap-v2",
-  "version": "0.0.0",
-  "private": true,
+  "name": "ember-sp-bootstrap",
+  "version": "1.0.7",
   "description": "",
   "keywords": [
     "ember-addon"
