@@ -52,7 +52,27 @@
   "dependencies": {
     "@embroider/addon-shim": "^1.10.2",
     "decorator-transforms": "^2.3.0",
-    "embroider-css-modules": "^3.1.4"
+    "embroider-css-modules": "^3.1.4",
+    "@ember/render-modifiers": "^3.0.0",
+    "@embroider/macros": "^1.0.0",
+    "@embroider/util": "^1.0.0",
+    "broccoli-debug": "^0.6.3",
+    "chalk": "^5.0.0",
+    "ember-cli-build-config-editor": "^0.5.1",
+    "ember-cli-version-checker": "^5.1.2",
+    "ember-concurrency": "^4.0.0",
+    "ember-element-helper": "^0.8.0",
+    "ember-focus-trap": "^1.0.0",
+    "ember-on-helper": "^0.1.0",
+    "ember-popper-modifier": "^4.0.0",
+    "ember-ref-bucket": "^5.0.0",
+    "ember-style-modifier": "^4.0.0",
+    "findup-sync": "^5.0.0",
+    "silent-error": "^1.0.1",
+    "tracked-toolbox": "^2.0.0",
+    "ember-cached-decorator-polyfill": "^1.0.2",
+    "ember-modifier": "^4.2.2",
+    "ember-render-helpers": "^2.0.0"
   },
   "devDependencies": {
     "@babel/core": "^7.28.5",

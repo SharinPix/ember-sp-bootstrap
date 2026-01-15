@@ -76,10 +76,12 @@
     "prettier": "^3.7.4",
     "qunit": "^2.24.3",
     "qunit-dom": "^3.5.0",
+    "sinon": "^21.0.1",
     "stylelint": "^16.26.1",
     "tracked-built-ins": "^4.0.0",
     "typescript": "^5.9.3",
-    "webpack": "^5.104.1"
+    "webpack": "^5.104.1",
+    "bootstrap": "~5.3.8"
   },
   "engines": {
     "node": "20.* || >= 22"
