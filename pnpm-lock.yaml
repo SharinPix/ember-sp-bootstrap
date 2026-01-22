@@ -291,9 +291,9 @@ importers:
       ember-source:
         specifier: ~6.9.0
         version: 6.9.0(@glimmer/component@2.0.0)(rsvp@4.8.5)
-      ember-sp-bootstrap-v2:
+      ember-sp-bootstrap:
         specifier: workspace:*
-        version: link:../packages/ember-sp-bootstrap-v2
+        version: link:../packages/ember-sp-bootstrap
       ember-template-lint:
         specifier: ^7.9.3
         version: 7.9.3
@@ -340,7 +340,7 @@ importers:
         specifier: ^7.3.0
         version: 7.3.1(@types/node@20.19.29)(jiti@2.6.1)(terser@5.44.1)
 
-  packages/ember-sp-bootstrap-v2:
+  packages/ember-sp-bootstrap:
     dependencies:
       '@ember/render-modifiers':
         specifier: ^3.0.0
@@ -622,9 +622,9 @@ importers:
       ember-source:
         specifier: ~6.9.0
         version: 6.9.0(@glimmer/component@2.0.0)(rsvp@4.8.5)
-      ember-sp-bootstrap-v2:
+      ember-sp-bootstrap:
         specifier: workspace:*
-        version: link:../packages/ember-sp-bootstrap-v2
+        version: link:../packages/ember-sp-bootstrap
       ember-template-lint:
         specifier: ^7.9.3
         version: 7.9.3

@@ -2,7 +2,7 @@
   "name": "workspace-root",
   "version": "0.0.0",
   "private": true,
-  "description": "Workspace root for ember-sp-bootstrap-v2",
+  "description": "Workspace root for ember-sp-bootstrap",
   "scripts": {
     "addon": "blueprints-v2-addon",
     "build": "pnpm --filter blueprints-v2-addon --filter \"./packages/**\" build",

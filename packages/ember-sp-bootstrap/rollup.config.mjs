@@ -12,7 +12,6 @@ const addon = new Addon({
 
 const rootDirectory = dirname(fileURLToPath(import.meta.url));
 const babelConfig = resolve(rootDirectory, './babel.config.cjs');
-const tsConfig = resolve(rootDirectory, './tsconfig.json');
 
 export default {
   // This provides defaults that work well alongside `publicEntrypoints` below.
@@ -53,7 +52,7 @@ export default {
     postcss({
       autoModules: false,
       modules: {
-        generateScopedName: 'ember-sp-bootstrap-v2__[sha512:hash:base64:5]',
+        generateScopedName: 'ember-sp-bootstrap__[sha512:hash:base64:5]',
       },
     }),
 
@@ -87,7 +86,7 @@ export default {
     // Update public-assets field in package.json
     addon.publicAssets('public/assets', {
       exclude: ['**/.*'],
-      namespace: 'ember-sp-bootstrap-v2',
+      namespace: 'ember-sp-bootstrap',
     }),
 
     // Remove leftover build artifacts when starting a new build.

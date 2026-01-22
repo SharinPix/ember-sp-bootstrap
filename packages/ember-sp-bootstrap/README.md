@@ -1,4 +1,4 @@
-# ember-sp-bootstrap-v2
+# ember-sp-bootstrap
 
 ## Local development
 
