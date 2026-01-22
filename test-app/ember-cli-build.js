@@ -23,7 +23,7 @@ module.exports = async function(defaults) {
 
     trees: {
       app: sideWatch('app', {
-        watching: ['../packages/ember-sp-bootstrap-v2/src'],
+        watching: ['../packages/ember-sp-bootstrap/src'],
       }),
     },
 

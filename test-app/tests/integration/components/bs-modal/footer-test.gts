@@ -5,7 +5,7 @@ import { defaultButtonClass, test } from '../../../helpers/bootstrap';
 import setupNoDeprecations from '../../../helpers/setup-no-deprecations';
 import { defer } from '../../../helpers/defer';
 import sinon from 'sinon';
-import BsModalFooter from 'ember-sp-bootstrap-v2/components/bs-modal/footer';
+import BsModalFooter from 'ember-sp-bootstrap/components/bs-modal/footer';
 import { tracked } from '@glimmer/tracking';
 
 module('Integration | Component | bs-modal/footer', function (hooks) {

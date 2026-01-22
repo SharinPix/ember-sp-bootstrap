@@ -26,7 +26,6 @@ export function testForBootstrap(
 }
 
 export function isBootstrap(version: number) {
-  console.log('currentBootstrapVersion', currentBootstrapVersion);
   return currentBootstrapVersion === version;
 }
 

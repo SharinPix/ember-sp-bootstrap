@@ -20,7 +20,7 @@ import {
 import setupNoDeprecations from '../../helpers/setup-no-deprecations';
 import a11yAudit from 'ember-a11y-testing/test-support/audit';
 import sinon from 'sinon';
-import BsModalSimple from 'ember-sp-bootstrap-v2/components/bs-modal-simple';
+import BsModalSimple from 'ember-sp-bootstrap/components/bs-modal-simple';
 import { on } from '@ember/modifier';
 import { tracked } from '@glimmer/tracking';
 

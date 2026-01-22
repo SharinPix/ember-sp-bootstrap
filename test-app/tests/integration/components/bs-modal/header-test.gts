@@ -3,7 +3,7 @@ import { setupRenderingTest } from 'ember-qunit';
 import { render, type RenderingTestContext } from '@ember/test-helpers';
 import setupNoDeprecations from '../../../helpers/setup-no-deprecations';
 import { closeButtonClass, versionDependent } from '../../../helpers/bootstrap';
-import BsModalHeader from 'ember-sp-bootstrap-v2/components/bs-modal/header';
+import BsModalHeader from 'ember-sp-bootstrap/components/bs-modal/header';
 
 module('Integration | Component | bs-modal/header', function (hooks) {
   setupRenderingTest(hooks);

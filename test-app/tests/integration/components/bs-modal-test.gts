@@ -14,14 +14,14 @@ import {
 import { test, testBS5, visibilityClass } from '../../helpers/bootstrap';
 import setupNoDeprecations from '../../helpers/setup-no-deprecations';
 import sinon from 'sinon';
-import { skipTransition } from 'ember-sp-bootstrap-v2/utils/transition-end';
+import { skipTransition } from 'ember-sp-bootstrap/utils/transition-end';
 import BsModal, {
   type ModalPosition,
-} from 'ember-sp-bootstrap-v2/components/bs-modal';
+} from 'ember-sp-bootstrap/components/bs-modal';
 import type {
   ModalFullscreen,
   ModalSize,
-} from 'ember-sp-bootstrap-v2/components/bs-modal/dialog';
+} from 'ember-sp-bootstrap/components/bs-modal/dialog';
 import { tracked } from '@glimmer/tracking';
 import { on } from '@ember/modifier';
 import type { TemplateOnlyComponent } from '@ember/component/template-only';

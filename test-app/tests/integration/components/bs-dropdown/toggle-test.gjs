@@ -3,7 +3,7 @@ import { setupRenderingTest } from 'ember-qunit';
 import { click, render } from '@ember/test-helpers';
 import setupNoDeprecations from '../../../helpers/setup-no-deprecations';
 import sinon from 'sinon';
-import BsDropdown from 'ember-sp-bootstrap-v2/components/bs-dropdown';
+import BsDropdown from 'ember-sp-bootstrap/components/bs-dropdown';
 
 module('Integration | Component | bs-dropdown/toggle', function (hooks) {
   setupRenderingTest(hooks);
